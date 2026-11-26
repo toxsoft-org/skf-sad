@@ -188,6 +188,8 @@ class SkSadDocument
     storage.downloadSadContentToTheFile( this, localFile );
     // open Sk-connection on TMP local file
     OPDEF_FILE_PATH.setValue( args.params(), avStr( localFile.getAbsolutePath() ) );
+    OPDEF_AUTO_SAVE_SECS.setValue( args.params(), avInt( -1 ) );
+
     REFDEF_BACKEND_PROVIDER.setRef( args, MtbBackendToFile.PROVIDER );
     TsIllegalArgumentRtException.checkFalse( args.hasKey( REFDEF_THREAD_EXECUTOR.refKey() ) );
     try {
